@@ -30,7 +30,7 @@
  * over CMS (CMC) over a secure transport. Refer to RFC 7030 for more details
  *
  * @author Oryx Embedded SARL (www.oryx-embedded.com)
- * @version 2.6.2
+ * @version 2.6.4
  **/
 
 //Switch to the appropriate trace level
