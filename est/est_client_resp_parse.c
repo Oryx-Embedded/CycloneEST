@@ -25,7 +25,7 @@
  * Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
  *
  * @author Oryx Embedded SARL (www.oryx-embedded.com)
- * @version 2.6.6
+ * @version 2.6.8
  **/
 
 //Switch to the appropriate trace level
@@ -81,7 +81,7 @@ error_t estClientParseGetCaCertsResponse(EstClientContext *context)
    if(HTTP_STATUS_CODE_2YZ(context->statusCode))
    {
       //The HTTP content-type of "application/pkcs7-mime" must be used
-      if(osStrcmp(context->contentType, "application/pkcs7-mime") == 0)
+      if(osStrcasecmp(context->contentType, "application/pkcs7-mime") == 0)
       {
          //The Simple PKI Response is sent with a Content-Transfer-Encoding of
          //"base64"
@@ -205,7 +205,7 @@ error_t estClientParseSimpleEnrollResponse(EstClientContext *context)
       //If the enrollment is successful, the server response must contain an
       //HTTP 200 response code with a content-type of "application/pkcs7-mime"
       //(refer to RFC 7030, section 4.2.3)
-      if(osStrcmp(context->contentType, "application/pkcs7-mime") == 0)
+      if(osStrcasecmp(context->contentType, "application/pkcs7-mime") == 0)
       {
          //A successful response must be a certs-only CMC Simple PKI Response,
          //as defined in RFC 5272, containing only the certificate that was
@@ -251,14 +251,18 @@ error_t estClientParsePkiResponse(EstClientContext *context, uint8_t *data,
    error = base64Decode((char_t *) data, length, data, &n);
    //Any error to report?
    if(error)
+   {
       return error;
+   }
 
    //The general syntax for content exchanged between entities associates a
    //content type with content (refer to RFC 2315, section 7)
    error = pkcs7ParseContentInfo(data, n, &n, &contentInfo);
    //Any error to report?
    if(error)
+   {
       return error;
+   }
 
    //A successful response must be a certs-only CMC Simple PKI Response, as
    //defined in RFC 5272
@@ -273,7 +277,9 @@ error_t estClientParsePkiResponse(EstClientContext *context, uint8_t *data,
       contentInfo.content.length, &signedData);
    //Any error to report?
    if(error)
+   {
       return error;
+   }
 
    //In the degenerate case where there are no signers on the content (refer to
    //RFC 2315, section 9.1)
@@ -286,11 +292,15 @@ error_t estClientParsePkiResponse(EstClientContext *context, uint8_t *data,
    //The reply contains only the certificate that was issued (refer to RFC 7030,
    //section 4.2.3)
    if(signedData.certificates.numCertificates != 1)
+   {
       return ERROR_INVALID_SYNTAX;
+   }
 
    //Check the length of the issued certificate
    if(signedData.certificates.certificates[0].length > EST_CLIENT_MAX_CERT_LEN)
+   {
       return ERROR_RESPONSE_TOO_LARGE;
+   }
 
    //Save the issued certificate
    osMemcpy(context->cert, signedData.certificates.certificates[0].value,

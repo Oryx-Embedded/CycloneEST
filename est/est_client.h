@@ -25,7 +25,7 @@
  * Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
  *
  * @author Oryx Embedded SARL (www.oryx-embedded.com)
- * @version 2.6.6
+ * @version 2.6.8
  **/
 
 #ifndef _EST_CLIENT_H
@@ -64,13 +64,13 @@
 #endif
 
 //Version string
-#define CYCLONE_EST_VERSION_STRING "2.6.6"
+#define CYCLONE_EST_VERSION_STRING "2.6.8"
 //Major version
 #define CYCLONE_EST_MAJOR_VERSION 2
 //Minor version
 #define CYCLONE_EST_MINOR_VERSION 6
 //Revision number
-#define CYCLONE_EST_REV_NUMBER 6
+#define CYCLONE_EST_REV_NUMBER 8
 
 //EST client support
 #ifndef EST_CLIENT_SUPPORT
@@ -248,7 +248,7 @@ struct _EstClientContext
    size_t csrLen;                                           ///<Length of the CSR, in bytes
    uint8_t cert[EST_CLIENT_MAX_CERT_LEN];                   ///<Client's certificate
    size_t certLen;                                          ///<Length of the client's certificate, in bytes
-   char_t caCerts[EST_CLIENT_MAX_CA_CERTS_LEN];             ///<CA certificates
+   char_t caCerts[EST_CLIENT_MAX_CA_CERTS_LEN + 1];         ///<CA certificates (PEM format)
    size_t caCertsLen;                                       ///<Length of the CA certificates, in bytes
    uint8_t buffer[EST_CLIENT_BUFFER_SIZE];                  ///<Memory buffer for input/output operations
    size_t bufferLen;                                        ///<Length of the buffer, in bytes

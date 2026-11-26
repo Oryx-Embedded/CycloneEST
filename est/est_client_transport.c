@@ -25,7 +25,7 @@
  * Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
  *
  * @author Oryx Embedded SARL (www.oryx-embedded.com)
- * @version 2.6.6
+ * @version 2.6.8
  **/
 
 //Switch to the appropriate trace level
@@ -222,18 +222,24 @@ error_t estClientFormatRequestHeader(EstClientContext *context,
    error = httpClientCreateRequest(httpClientContext);
    //Any error to report?
    if(error)
+   {
       return error;
+   }
 
    //EST uses the HTTP POST and GET methods to perform the desired EST
    //operation
    error = httpClientSetMethod(httpClientContext, method);
    //Any error to report?
    if(error)
+   {
       return error;
+   }
 
    //Check the length of the URI absolute path
    if((osStrlen(operation) + osStrlen(context->pathPrefix)) > EST_CLIENT_MAX_URI_LEN)
+   {
       return ERROR_INVALID_PATH;
+   }
 
    //The operation path is appended to the path-prefix to form the URI (refer
    //to RFC 7030, section 3.2.2)
@@ -244,7 +250,9 @@ error_t estClientFormatRequestHeader(EstClientContext *context,
    error = httpClientSetUri(httpClientContext, uri);
    //Any error to report?
    if(error)
+   {
       return error;
+   }
 
    //A client must send a Host header field in all HTTP/1.1 requests (refer
    //to RFC 7230, section 5.4)
@@ -264,20 +272,26 @@ error_t estClientFormatRequestHeader(EstClientContext *context,
 
    //Any error to report?
    if(error)
+   {
       return error;
+   }
 
    //Set User-Agent header field
    error = httpClientAddHeaderField(httpClientContext, "User-Agent",
       "Mozilla/5.0");
    //Any error to report?
    if(error)
+   {
       return error;
+   }
 
    //Accept any media type
    error = httpClientAddHeaderField(httpClientContext, "Accept", "*/*");
    //Any error to report?
    if(error)
+   {
       return error;
+   }
 
    //POST request?
    if(osStrcmp(method, "POST") == 0)
@@ -289,7 +303,9 @@ error_t estClientFormatRequestHeader(EstClientContext *context,
          context->allowedAuthModes);
       //Any error to report?
       if(error)
+      {
          return error;
+      }
 
       //The HTTP content-type of "application/pkcs10" is used here (refer to
       //RFC 7030, section 4.2.1)
@@ -297,7 +313,9 @@ error_t estClientFormatRequestHeader(EstClientContext *context,
          "application/pkcs10");
       //Any error to report?
       if(error)
+      {
          return error;
+      }
 
       //The format of the message is as specified in RFC 5967 with a Content-
       //Transfer-Encoding of "base64"
@@ -305,13 +323,17 @@ error_t estClientFormatRequestHeader(EstClientContext *context,
          "Content-Transfer-Encoding", "base64");
       //Any error to report?
       if(error)
+      {
          return error;
+      }
 
       //Specify the length of the request body
       error = httpClientSetContentLength(httpClientContext, context->bufferLen);
       //Any error to report?
       if(error)
+      {
          return error;
+      }
    }
    else
    {
@@ -320,7 +342,9 @@ error_t estClientFormatRequestHeader(EstClientContext *context,
          HTTP_AUTH_MODE_NONE);
       //Any error to report?
       if(error)
+      {
          return error;
+      }
 
       //The HTTP request body is empty
       context->bufferLen = 0;

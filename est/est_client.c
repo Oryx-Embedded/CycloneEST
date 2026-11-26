@@ -30,7 +30,7 @@
  * over CMS (CMC) over a secure transport. Refer to RFC 7030 for more details
  *
  * @author Oryx Embedded SARL (www.oryx-embedded.com)
- * @version 2.6.6
+ * @version 2.6.8
  **/
 
 //Switch to the appropriate trace level
@@ -62,7 +62,9 @@ error_t estClientInit(EstClientContext *context)
 
    //Make sure the EST client context is valid
    if(context == NULL)
+   {
       return ERROR_INVALID_PARAMETER;
+   }
 
    //Debug message
    TRACE_INFO("Initializing EST client...\r\n");
@@ -77,7 +79,9 @@ error_t estClientInit(EstClientContext *context)
    error = httpClientInit(&context->httpClientContext);
    //Any error to report?
    if(error)
+   {
       return error;
+   }
 
    //Initialize EST client state
    context->state = EST_CLIENT_STATE_DISCONNECTED;
@@ -111,7 +115,9 @@ error_t estClientRegisterTlsInitCallback(EstClientContext *context,
 {
    //Make sure the EST client context is valid
    if(context == NULL)
+   {
       return ERROR_INVALID_PARAMETER;
+   }
 
    //Save callback function
    context->tlsInitCallback = callback;
@@ -133,7 +139,9 @@ error_t estClientRegisterCsrGenCallback(EstClientContext *context,
 {
    //Make sure the EST client context is valid
    if(context == NULL)
+   {
       return ERROR_INVALID_PARAMETER;
+   }
 
    //Save callback function
    context->csrGenCallback = callback;
@@ -156,7 +164,9 @@ error_t estClientSetPrng(EstClientContext *context, const PrngAlgo *prngAlgo,
 {
    //Check parameters
    if(context == NULL || prngAlgo == NULL || prngContext == NULL)
+   {
       return ERROR_INVALID_PARAMETER;
+   }
 
    //PRNG algorithm that will be used to generate nonces
    context->prngAlgo = prngAlgo;
@@ -179,7 +189,9 @@ error_t estClientSetTimeout(EstClientContext *context, systime_t timeout)
 {
    //Make sure the EST client context is valid
    if(context == NULL)
+   {
       return ERROR_INVALID_PARAMETER;
+   }
 
    //Save timeout value
    context->timeout = timeout;
@@ -200,11 +212,15 @@ error_t estClientSetHost(EstClientContext *context, const char_t *host)
 {
    //Check parameters
    if(context == NULL || host == NULL)
+   {
       return ERROR_INVALID_PARAMETER;
+   }
 
    //Make sure the length of the host name is acceptable
    if(osStrlen(host) > EST_CLIENT_MAX_HOST_LEN)
+   {
       return ERROR_INVALID_LENGTH;
+   }
 
    //Save host name
    osStrcpy(context->serverName, host);
@@ -226,11 +242,15 @@ error_t estClientSetPathPrefix(EstClientContext *context,
 {
    //Check parameters
    if(context == NULL || pathPrefix == NULL)
+   {
       return ERROR_INVALID_PARAMETER;
+   }
 
    //Make sure the length of the path prefix is acceptable
    if(osStrlen(pathPrefix) > EST_CLIENT_MAX_URI_LEN)
+   {
       return ERROR_INVALID_LENGTH;
+   }
 
    //Save the path prefix
    osStrcpy(context->pathPrefix, pathPrefix);
@@ -252,7 +272,9 @@ error_t estClientSetAllowedAuthModes(EstClientContext *context,
 {
    //Make sure the EST client context is valid
    if(context == NULL)
+   {
       return ERROR_INVALID_PARAMETER;
+   }
 
    //Save allowed HTTP authentication modes
    context->allowedAuthModes = allowedAuthModes;
@@ -292,7 +314,9 @@ error_t estClientBindToInterface(EstClientContext *context,
 {
    //Make sure the EST client context is valid
    if(context == NULL)
+   {
       return ERROR_INVALID_PARAMETER;
+   }
 
    //Explicitly associate the EST client with the specified interface
    context->interface = interface;
@@ -317,7 +341,9 @@ error_t estClientConnect(EstClientContext *context,
 
    //Make sure the EST client context is valid
    if(context == NULL)
+   {
       return ERROR_INVALID_PARAMETER;
+   }
 
    //Initialize status code
    error = NO_ERROR;
@@ -616,8 +642,10 @@ error_t estClientLoadCert(EstClientContext *context,
  * @brief Store client's certificate
  * @param[in] context Pointer to the EST client context
  * @param[out] output Pointer to the buffer where to store the PEM-encoded
- *   certificate (optional parameter)
- * @param[out] written Length of the resulting PEM string
+ *   certificate. If this parameter is NULL, the function only calculates the
+ *   length of the resulting string
+ * @param[out] written Length of the resulting string, excluding the terminating
+ *   NULL character
  * @return Error code
  **/
 
@@ -628,7 +656,9 @@ error_t estClientStoreCert(EstClientContext *context,
 
    //Check parameters
    if(context == NULL || written == NULL)
+   {
       return ERROR_INVALID_PARAMETER;
+   }
 
    //Valid certificate?
    if(context->certLen > 0)
@@ -708,9 +738,11 @@ error_t estClientLoadCaCerts(EstClientContext *context,
 /**
  * @brief Store CA certificates
  * @param[in] context Pointer to the EST client context
- * @param[out] output Pointer to the buffer where to store the PEM-encoded
- *   CA certificates (optional parameter)
- * @param[out] written Length of the resulting PEM string
+ * @param[out] output Pointer to the buffer where to store the PEM-encoded CA
+ *   certificates. If this parameter is NULL, the function only calculates the
+ *   length of the resulting string
+ * @param[out] written Length of the resulting string, excluding the terminating
+ *   NULL character
  * @return Error code
  **/
 
@@ -721,7 +753,9 @@ error_t estClientStoreCaCerts(EstClientContext *context,
 
    //Check parameters
    if(context == NULL || written == NULL)
+   {
       return ERROR_INVALID_PARAMETER;
+   }
 
    //Initialize status code
    error = NO_ERROR;
@@ -765,7 +799,9 @@ error_t estClientGetCaCerts(EstClientContext *context)
 
    //Make sure the EST client context is valid
    if(context == NULL)
+   {
       return ERROR_INVALID_PARAMETER;
+   }
 
    //Initialize variables
    error = NO_ERROR;
@@ -824,7 +860,9 @@ error_t estClientEnroll(EstClientContext *context)
 
    //Make sure the EST client context is valid
    if(context == NULL)
+   {
       return ERROR_INVALID_PARAMETER;
+   }
 
    //Initialize variables
    error = NO_ERROR;
@@ -913,11 +951,15 @@ error_t estClientReEnroll(EstClientContext *context)
 
    //Make sure the EST client context is valid
    if(context == NULL)
+   {
       return ERROR_INVALID_PARAMETER;
+   }
 
    //Check whether the previously issued certificate is valid
    if(context->certLen == 0)
+   {
       return ERROR_BAD_CERTIFICATE;
+   }
 
    //Initialize variables
    error = NO_ERROR;
@@ -1006,7 +1048,9 @@ error_t estClientDisconnect(EstClientContext *context)
 
    //Make sure the EST client context is valid
    if(context == NULL)
+   {
       return ERROR_INVALID_PARAMETER;
+   }
 
    //Initialize status code
    error = NO_ERROR;
@@ -1070,7 +1114,9 @@ error_t estClientClose(EstClientContext *context)
 {
    //Make sure the EST client context is valid
    if(context == NULL)
+   {
       return ERROR_INVALID_PARAMETER;
+   }
 
    //Close HTTP connection
    httpClientClose(&context->httpClientContext);
